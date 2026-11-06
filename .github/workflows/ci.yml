@@ -1,0 +1,42 @@
+name: Foundation checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: npm install --global npm@11.9.0
+      - run: npm ci
+      - run: npm run build -w @job-portal/contracts
+      - run: npm run check
+      - run: python -m unittest discover -s scripts/tests -v
+      - run: pip install uv==0.13.4
+      - run: uv sync --frozen
+        working-directory: services/ai-worker
+      - run: uv run --frozen ruff check . && uv run --frozen mypy src && uv run --frozen pytest
+        working-directory: services/ai-worker
+      - name: Generate ephemeral local environment
+        run: python scripts/setup-env.py
+      - run: docker compose config --quiet
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: npm run test:integration
+      - run: npm run db:seed
+      - run: npm run test:db
+      - run: npm run smoke
+      - run: docker compose exec -T worker python -m job_portal_worker --check
+      - if: failure()
+        run: docker compose logs --tail 100
+      - if: always()
+        run: docker compose down --volumes

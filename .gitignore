@@ -1,0 +1,41 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+
+.private/
+
+verification/
+# Database backups and generated archives
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+backups/
+
+# Private uploaded files
+uploads/
+resumes/
+storage/
+
+# Local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Windows and macOS files
+Thumbs.db
+.DS_Store
+# Local documentation backups
+README.backup.md

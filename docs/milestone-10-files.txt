@@ -1,0 +1,43 @@
+Changes relative to M9 commit 54e83a25e6ea96c77df81c0f453501f799150850
+M = modified; A = added. No migrations modified or added.
+
+M	README.md
+M	apps/api/src/app.ts
+A	apps/api/src/insights/ranking.ts
+A	apps/api/src/insights/routes.ts
+M	apps/api/src/server.ts
+A	apps/api/tests/insights-http.test.ts
+A	apps/api/tests/insights.integration.test.ts
+A	apps/api/tests/ranking.test.ts
+M	apps/web/index.html
+A	apps/web/public/theme.js
+M	apps/web/src/AuthPanel.tsx
+A	apps/web/src/applications/ApplicantRanking.tsx
+M	apps/web/src/applications/ApplicationDetail.tsx
+M	apps/web/src/applications/RecruiterApplicants.tsx
+A	apps/web/src/dashboard/HiringInbox.tsx
+A	apps/web/src/dashboard/Overview.tsx
+A	apps/web/src/jobs/BookmarkButton.tsx
+M	apps/web/src/jobs/JobSearch.tsx
+A	apps/web/src/jobs/discovery-state.ts
+M	apps/web/src/layout/AppShell.tsx
+A	apps/web/src/layout/CommandPalette.tsx
+A	apps/web/src/layout/ThemeToggle.tsx
+A	apps/web/src/layout/destinations.ts
+M	apps/web/src/layout/navigation.ts
+A	apps/web/src/layout/preferences.ts
+A	apps/web/src/recommendations/EvidencePanel.tsx
+M	apps/web/src/recommendations/RecommendationCard.tsx
+M	apps/web/src/resumes/ResumeManager.tsx
+M	apps/web/src/style.css
+A	apps/web/src/ui/ConfirmDialog.tsx
+M	apps/web/src/ui/Icon.tsx
+M	apps/web/tests/applications.test.tsx
+A	apps/web/tests/m10-ui.test.tsx
+M	apps/web/tests/matching-ui.test.tsx
+M	apps/web/tests/profile-editors.test.tsx
+A	docs/milestone-10-files.txt
+A	docs/milestone-10-handover.md
+A	docs/milestone-10-preservation.json
+A	docs/milestone-10-verification.json
+A	scripts/check-m10-ui.mjs

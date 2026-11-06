@@ -1,0 +1,2 @@
+// Runs before CSS/React. No remote resources, cookies, or user data.
+(()=>{const system=globalThis.matchMedia('(prefers-color-scheme: dark)');function apply(){let value='system';try{value=globalThis.localStorage.getItem('jp-theme')||'system';}catch{/* Storage may be disabled. */}document.documentElement.dataset.theme=value==='system'?(system.matches?'dark':'light'):value;}apply();system.addEventListener('change',apply);})();

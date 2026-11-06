@@ -1,0 +1,24 @@
+import {z} from 'zod';
+import {profileSchema} from './profiles.js';
+import {jobSchema} from './jobs.js';
+export const applicationStatus=z.enum(['submitted','reviewing','shortlisted','interviewing','offered','hired','rejected','withdrawn']);
+export type ApplicationStatus=z.infer<typeof applicationStatus>;
+export const recruiterTransitions:Record<ApplicationStatus,ApplicationStatus[]>={submitted:['reviewing','rejected'],reviewing:['shortlisted','rejected'],shortlisted:['interviewing','rejected'],interviewing:['offered','rejected'],offered:['hired','rejected'],hired:[],rejected:[],withdrawn:[]};
+export function allowedApplicationStatuses(status:ApplicationStatus,role:'candidate'|'recruiter'):ApplicationStatus[]{return role==='recruiter'?recruiterTransitions[status]:recruiterTransitions[status].length?['withdrawn']:[];}
+export const applySchema=z.object({resumeId:z.string().uuid()}).strict();
+export const applicationStatusWriteSchema=z.object({expectedVersion:z.number().int().positive().max(2147483646),status:applicationStatus}).strict();
+export const applicationQuerySchema=z.object({status:applicationStatus.optional(),cursor:z.string().max(2048).optional(),limit:z.coerce.number().int().min(1).max(50).default(20)}).strict();
+export const applicantQuerySchema=applicationQuerySchema.extend({skillIds:z.string().max(1200).transform(s=>s?s.split(','):[]).pipe(z.array(z.string().uuid()).max(30)).default([]),sort:z.enum(['newest','oldest']).default('newest')});
+export const savedQuerySchema=z.object({cursor:z.string().max(2048).optional(),limit:z.coerce.number().int().min(1).max(50).default(20)}).strict();
+export const resumeMetadataSchema=z.object({id:z.string().uuid(),originalFilename:z.string(),status:z.string(),createdAt:z.string(),isFixture:z.boolean()});
+export type ResumeMetadata=z.infer<typeof resumeMetadataSchema>;
+export const submittedProfileSchema=z.object({schemaVersion:z.literal(1),profile:profileSchema,contact:z.object({email:z.string()}),confirmedSkills:z.array(z.object({skillId:z.string().uuid(),source:z.string(),confirmedAt:z.string(),evidenceRef:z.string().nullable().optional()})),resume:z.object({id:z.string().uuid(),originalFilename:z.string(),sha256:z.string(),mediaType:z.string(),byteSize:z.number(),version:z.number(),reviewedAt:z.string().nullable()}).optional()});
+export const submittedJobSchema=z.object({schemaVersion:z.literal(1),job:jobSchema});
+export const applicationSchema=z.object({id:z.string().uuid(),jobId:z.string().uuid(),status:applicationStatus,version:z.number().int(),submittedAt:z.string(),submittedProfile:submittedProfileSchema,submittedJob:submittedJobSchema,resume:resumeMetadataSchema,history:z.array(z.object({id:z.string().uuid(),sequence:z.number().int(),actorUserId:z.string().uuid(),fromStatus:applicationStatus.nullable(),toStatus:applicationStatus,createdAt:z.string()}))});
+export type Application=z.infer<typeof applicationSchema>;
+export const applicationSummarySchema=z.object({id:z.string().uuid(),jobId:z.string().uuid(),jobTitle:z.string(),companyName:z.string(),candidateName:z.string(),status:applicationStatus,version:z.number().int(),submittedAt:z.string()});
+export type ApplicationSummary=z.infer<typeof applicationSummarySchema>;
+export const savedJobSchema=z.object({jobId:z.string().uuid(),title:z.string(),companyName:z.string(),status:z.enum(['draft','open','closed','archived']),savedAt:z.string()});
+export type SavedJob=z.infer<typeof savedJobSchema>;
+export const pageInfoSchema=z.object({nextCursor:z.string().nullable(),hasMore:z.boolean()});
+export type Page<T>={data:T[];pageInfo:z.infer<typeof pageInfoSchema>};

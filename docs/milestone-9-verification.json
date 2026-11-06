@@ -1,0 +1,93 @@
+{
+  "baseline": "user-verified M8",
+  "node": {
+    "filesPassed": 21,
+    "testsPassed": 284,
+    "failed": 0
+  },
+  "python": {
+    "testsPassed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "warning": "Existing pypdf add_js deprecation in parser fixture"
+  },
+  "nativePostgreSQL": {
+    "attempted": true,
+    "suiteSetupFailures": 7,
+    "testsSkipped": 155,
+    "testsPassed": 0,
+    "reason": "ECONNREFUSED 127.0.0.1:5432"
+  },
+  "embeddedPostgreSQL": {
+    "passed": true,
+    "native": false,
+    "pgvector": "0.8.0",
+    "checks": [
+      "all eight migrations",
+      "queue deduplication",
+      "claim separation",
+      "confirmed input",
+      "private data exclusion",
+      "vector dimension validation",
+      "unit normalization",
+      "cosine",
+      "retry",
+      "expired lease fencing",
+      "source-version fencing",
+      "restricted roles"
+    ]
+  },
+  "browser": {
+    "scope": "Built frontend with mocked API responses; no PostgreSQL/session/server authorization claim",
+    "results": [
+      {
+        "width": 1440,
+        "checks": "hybrid recommendations, evidence gaps, dialog/Escape, sticky auth, no horizontal overflow, mobile navigation, logout, protected route, company/profile, dedicated job detail/application controls, resume upload, recruiter draft editor",
+        "passed": true
+      },
+      {
+        "width": 1280,
+        "checks": "hybrid recommendations, evidence gaps, dialog/Escape, sticky auth, no horizontal overflow, mobile navigation, logout, protected route, company/profile, dedicated job detail/application controls, resume upload, recruiter draft editor",
+        "passed": true
+      },
+      {
+        "width": 1024,
+        "checks": "hybrid recommendations, evidence gaps, dialog/Escape, sticky auth, no horizontal overflow, mobile navigation, logout, protected route, company/profile, dedicated job detail/application controls, resume upload, recruiter draft editor",
+        "passed": true
+      },
+      {
+        "width": 768,
+        "checks": "hybrid recommendations, evidence gaps, dialog/Escape, sticky auth, no horizontal overflow, mobile navigation, logout, protected route, company/profile, dedicated job detail/application controls, resume upload, recruiter draft editor",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "checks": "hybrid recommendations, evidence gaps, dialog/Escape, sticky auth, no horizontal overflow, mobile navigation, logout, protected route, company/profile, dedicated job detail/application controls, resume upload, recruiter draft editor",
+        "passed": true
+      }
+    ]
+  },
+  "audit": {
+    "npmVulnerabilities": 0
+  },
+  "schema": "passed",
+  "ruff": "passed",
+  "mypy": {
+    "strict": true,
+    "sourceFiles": 8,
+    "result": "passed"
+  },
+  "runtimeSmoke": {
+    "scope": "deliberate DB outage",
+    "live": 200,
+    "ready": 503,
+    "unknownRoute": 404,
+    "root": 200,
+    "compiledAssets": "passed",
+    "shutdown": "passed"
+  },
+  "docker": "unavailable",
+  "realDataBrowser": "pending local verification",
+  "remoteCI": "pending",
+  "staging": "pending"
+}

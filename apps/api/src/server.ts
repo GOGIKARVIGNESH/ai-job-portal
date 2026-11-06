@@ -1,0 +1,33 @@
+import {clamScanner} from './resumes/scanner.js';
+import {accountTokens,resendMailer} from './accounts/service.js';
+import {prismaMatchingStore} from './matching/store.js';
+import {storageRoot} from './resumes/storage.js';
+import {prismaApplicationStore} from './applications/prisma-store.js';
+import {prismaJobStore} from './jobs/prisma-store.js';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pino from 'pino';
+import { PrismaClient } from '@prisma/client';
+import {prismaProfileStore} from './profiles/prisma-store.js';
+import { prismaAuthStore } from './auth/prisma-store.js';
+import { readConfig } from './config.js';
+import { createPool, probeDatabase } from './db.js';
+import { createApp } from './app.js';
+const config = readConfig(process.env);
+const logger = pino({level:config.LOG_LEVEL});
+const pool = createPool(config.DATABASE_URL);
+const prisma=new PrismaClient({datasources:{db:{url:config.DATABASE_URL}}});
+pool.on('error',()=>logger.error({code:'DB_POOL_ERROR'},'database_connection_failed'));
+const webDirectory = resolve(fileURLToPath(new URL('.',import.meta.url)), '../../web/dist');
+const scan=config.CLAMAV_HOST?clamScanner(config.CLAMAV_HOST,config.CLAMAV_PORT):undefined;
+const app = createApp({site:{operatorName:config.OPERATOR_NAME,supportEmail:config.SUPPORT_EMAIL},accounts:{tokens:accountTokens(prisma),mailer:config.RESEND_API_KEY?resendMailer(config.RESEND_API_KEY,config.MAIL_FROM,config.APP_ORIGIN):null,requireVerified:config.REQUIRE_VERIFIED_EMAIL},insights:prisma,probe:async()=>{if(scan)await scan(Buffer.alloc(0));await probeDatabase(pool);await prisma.user.count();await prisma.resume.findFirst({select:{safeFile:true,version:true}});await prisma.candidateEducation.findFirst({select:{position:true}});await prisma.$queryRaw`SELECT search_document FROM jobs LIMIT 0`;await prisma.applicationStatusEvent.findFirst({select:{sequence:true}});await prisma.$queryRaw`SELECT public.lock_application_resume(NULL::uuid,NULL::uuid)`;},logger,matching:prismaMatchingStore(prisma),resumes:{db:prisma,root:storageRoot(),...(scan?{scan}:{})},applications:prismaApplicationStore(prisma,config.AUTH_RATE_SECRET),jobs:prismaJobStore(prisma,config.AUTH_RATE_SECRET),profiles:prismaProfileStore(prisma),auth:{store:prismaAuthStore(prisma),config:{origin:config.APP_ORIGIN,secureCookie:config.COOKIE_SECURE,rateSecret:config.AUTH_RATE_SECRET}},trustProxy:config.TRUST_PROXY,...(config.NODE_ENV==='production'?{webDirectory}:{})});
+const server = app.listen(config.PORT,config.HOST,()=>logger.info({port:config.PORT},'api_started'));
+server.requestTimeout=30000;server.headersTimeout=15000;server.keepAliveTimeout=5000;
+let closing=false;
+async function shutdown() {
+  if (closing) return;
+  closing=true;
+  const timer=setTimeout(()=>process.exit(1),10000); timer.unref();
+  server.close(async()=>{await Promise.all([pool.end(),prisma.$disconnect()]);clearTimeout(timer);process.exit(0);});
+}
+process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);

@@ -1,0 +1,253 @@
+{
+  "fixtureSha256": "e98ba287c697a4e21a54703a9329b22502a7341ee22e681d6d490bb67d5c12bf",
+  "labelSource": "Frozen assistant-authored synthetic oracle, not independent human labels. No weight tuning against labels.",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "modelRevision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "formula": "0.75 * structured-v1 + 0.25 * clamped cosine * 100",
+  "coverage": {
+    "candidates": 30,
+    "jobs": 100,
+    "pairs": 3000,
+    "development": 20,
+    "heldOut": 10,
+    "independentHumanLabels": 0
+  },
+  "development": [
+    {
+      "algorithm": "normalized_skills",
+      "candidates": 20,
+      "precisionAt5": 0.9,
+      "ndcgAt10": 0.8627939225288508
+    },
+    {
+      "algorithm": "structured_v1",
+      "candidates": 20,
+      "precisionAt5": 0.95,
+      "ndcgAt10": 0.9705682252711512
+    },
+    {
+      "algorithm": "semantic_only",
+      "candidates": 20,
+      "precisionAt5": 1,
+      "ndcgAt10": 0.9580610971572222
+    },
+    {
+      "algorithm": "hybrid_v1",
+      "candidates": 20,
+      "precisionAt5": 0.95,
+      "ndcgAt10": 0.9705682252711512
+    }
+  ],
+  "heldOut": [
+    {
+      "algorithm": "normalized_skills",
+      "candidates": 10,
+      "precisionAt5": 0.9,
+      "ndcgAt10": 0.9289163851030405
+    },
+    {
+      "algorithm": "structured_v1",
+      "candidates": 10,
+      "precisionAt5": 1,
+      "ndcgAt10": 0.9913416658897773
+    },
+    {
+      "algorithm": "semantic_only",
+      "candidates": 10,
+      "precisionAt5": 1,
+      "ndcgAt10": 1
+    },
+    {
+      "algorithm": "hybrid_v1",
+      "candidates": 10,
+      "precisionAt5": 1,
+      "ndcgAt10": 1
+    }
+  ],
+  "perRole": {
+    "Frontend": [
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "semantic_only",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "hybrid_v1",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Backend": [
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 1,
+        "precisionAt5": 0.8,
+        "ndcgAt10": 0.7745542150242183
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "semantic_only",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "hybrid_v1",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Full-stack": [
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "semantic_only",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "hybrid_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Data": [
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 0.6,
+        "ndcgAt10": 0.7793895591545574
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 0.9567083294488865
+      },
+      {
+        "algorithm": "semantic_only",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "hybrid_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "QA": [
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 0.9779152588485369
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "semantic_only",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "hybrid_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Cloud": [
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "semantic_only",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "hybrid_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ]
+  },
+  "gapCorrectness": {
+    "correct": 3000,
+    "total": 3000
+  },
+  "evidenceConsistency": {
+    "correct": 3000,
+    "total": 3000
+  },
+  "scenarios": {
+    "paraphrase": 0.49573912636233153,
+    "unrelated": 0.11216835219345944,
+    "exact": 1.00000002834217,
+    "alias": 0.6446858450572613,
+    "sparse": 0.8726637202943884
+  },
+  "syntheticGate": {
+    "comparedWith": "normalized_skills",
+    "passed": true,
+    "note": "Synthetic regression gate only; no real-world ranking-quality or hiring claim."
+  },
+  "performance": {
+    "inferenceSeconds": 2.7230321050000157,
+    "scoringMs": 44.398369,
+    "nodeRssBytes": 100216832,
+    "node": "v24.22.1",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "includesDatabaseOrHTTP": false
+  }
+}

@@ -1,0 +1,1 @@
+export function Brand({href='/'}:{href?:string}){return <a className="brand chapter-brand" href={href} aria-label="Chapter · Job Portal home"><span className="chapter-mark" aria-hidden="true"><i/><i/><i/></span><span className="nav-label brand-word">chapter<small>THE JOB PORTAL</small></span></a>;}

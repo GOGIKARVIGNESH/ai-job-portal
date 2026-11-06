@@ -1,0 +1,15 @@
+{
+  "milestone": 11,
+  "baselineDeliveredM10Commit": "061f68f34ed4543f015da0b718535728323dbf28",
+  "baselineArchiveSha256": "9b000817926c409f25611fa5efe9d11acacf8913e6082badf1c5818c3151c4e1",
+  "newMigrations": [],
+  "unchangedMigrationCount": 8,
+  "nodeTestsPassed": 327,
+  "pythonTestsPassed": 87,
+  "nativeIntegrationTestsPassedInWork": 0,
+  "nativeIntegrationTestsPending": 173,
+  "localAcceptance": "pending",
+  "remoteCI": "pending",
+  "staging": "pending",
+  "commit": "dc98a983fc5b25b337da9fe9889546eff60e5849"
+}

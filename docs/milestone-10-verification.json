@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-04",
+  "baseline": "54e83a25e6ea96c77df81c0f453501f799150850",
+  "node": {
+    "files": 24,
+    "passed": 318,
+    "failed": 0,
+    "skipped": 0,
+    "lint": "passed",
+    "typecheck": "passed",
+    "scriptChecks": "passed",
+    "productionBuild": "passed"
+  },
+  "python": {
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": [
+      "Existing pypdf add_js deprecation in test fixture"
+    ],
+    "ruff": "passed",
+    "mypySourceFiles": 8
+  },
+  "install": {
+    "npmPackagesAdded": 360,
+    "auditVulnerabilities": 0,
+    "uvFrozenSync": "passed"
+  },
+  "schemaValidation": "passed",
+  "semanticModelHealth": "passed",
+  "nativePostgreSQL": {
+    "attempted": true,
+    "suiteSetupFailures": 8,
+    "passed": 0,
+    "skipped": 171,
+    "reason": "ECONNREFUSED 127.0.0.1:5432"
+  },
+  "testDb": "failed: database unavailable",
+  "docker": "unavailable: executable not installed",
+  "outageSmoke": {
+    "live": 200,
+    "ready": 503,
+    "readyExpectation": 503,
+    "unknownApi": 404,
+    "root": 200,
+    "compiledAssets": "passed",
+    "processShutdown": "passed"
+  },
+  "browser": {
+    "data": "synthetic mocked API",
+    "widths": [
+      1440,
+      1280,
+      1024,
+      768,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "dashboardRoleThemeViewportChecks": 20,
+    "additionalPageLayoutChecks": 90,
+    "realDataAcceptance": "pending"
+  },
+  "migrationsAdded": [],
+  "unchangedMigrationCount": 8,
+  "protectedFilesUnchanged": 61,
+  "remoteCI": "pending",
+  "staging": "pending",
+  "fullDefinitionOfDone": "pending local native PostgreSQL/Docker/browser acceptance"
+}

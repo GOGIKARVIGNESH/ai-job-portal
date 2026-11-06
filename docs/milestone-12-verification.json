@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-05",
+  "status": "release_candidate_not_launch_approved",
+  "checks": [
+    {
+      "command": "npm ci",
+      "status": "passed",
+      "result": "360 packages installed"
+    },
+    {
+      "command": "npm run check",
+      "status": "passed",
+      "result": "29 test files; 356/356 tests; lint, type checks, production builds passed"
+    },
+    {
+      "command": "Worker pytest",
+      "status": "passed",
+      "result": "87/87; one pypdf deprecation warning; cached model and private PDF available"
+    },
+    {
+      "command": "Worker ruff",
+      "status": "passed",
+      "result": "All checks passed"
+    },
+    {
+      "command": "Worker mypy",
+      "status": "passed",
+      "result": "9 source files; no issues"
+    },
+    {
+      "command": "python -m unittest discover -s scripts/tests -v",
+      "status": "passed",
+      "result": "4/4"
+    },
+    {
+      "command": "Prisma schema validation",
+      "status": "passed",
+      "result": "Schema valid"
+    },
+    {
+      "command": "npm audit",
+      "status": "passed",
+      "result": "0 vulnerabilities"
+    },
+    {
+      "command": "Mock-API browser check",
+      "status": "passed",
+      "result": "138 layout checks; existing 17 flows plus account actions; no browser errors; local font and reduced motion verified. Not real-data acceptance."
+    },
+    {
+      "command": "Compiled outage smoke",
+      "status": "passed",
+      "result": "live200, ready503, unknown404, root200; JS/CSS served; API/worker graceful shutdown. Does not prove healthy DB."
+    },
+    {
+      "command": "npm run test:integration",
+      "status": "unavailable",
+      "result": "9 suite setup failures: ECONNREFUSED 127.0.0.1:5432; 184 skipped; 0 executed/passed"
+    },
+    {
+      "command": "npm run test:db",
+      "status": "unavailable",
+      "result": "Database unavailable"
+    },
+    {
+      "command": "Docker/Compose runtime",
+      "status": "unavailable",
+      "result": "docker command not found; YAML parse only passed"
+    },
+    {
+      "command": "Real email, ClamAV, backup/restore, public HTTPS acceptance",
+      "status": "pending",
+      "result": "No connected providers/Docker/host"
+    },
+    {
+      "command": "Remote GitHub CI and staging",
+      "status": "pending",
+      "result": "Not executed"
+    }
+  ],
+  "bundle": {
+    "javascriptKB": 449.01,
+    "javascriptGzipKB": 130.33,
+    "cssKB": 39.03,
+    "cssGzipKB": 8.66
+  },
+  "performanceLimit": "No native PostgreSQL latency, load or host memory benchmark was executed."
+}

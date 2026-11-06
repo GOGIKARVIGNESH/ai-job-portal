@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-04",
+  "baselineArchiveSha256": "9b000817926c409f25611fa5efe9d11acacf8913e6082badf1c5818c3151c4e1",
+  "node": {
+    "files": 25,
+    "passed": 327,
+    "failed": 0,
+    "skipped": 0,
+    "check": "passed",
+    "finalWebBuild": "passed"
+  },
+  "auditVulnerabilities": 0,
+  "python": {
+    "passed": 87,
+    "failed": 0,
+    "skipped": 0,
+    "originalPrivatePdfAvailable": true,
+    "originalPrivatePdfDirectAndSubprocess": "passed",
+    "privatePdfNotIncluded": true,
+    "defaultWithoutPrivatePdf": "86 passed / 1 skipped",
+    "ruff": "passed",
+    "mypySourceFiles": 9,
+    "warning": "Existing pypdf add_js fixture deprecation"
+  },
+  "prismaValidation": "passed",
+  "uvFrozenSync": "passed",
+  "syntheticEvaluations": {
+    "m8": "executed",
+    "m9": "executed with pinned model, synthetic gate passed",
+    "pairs": 3000,
+    "independentHumanLabels": 0
+  },
+  "nativePostgreSQL": {
+    "attempted": true,
+    "suiteSetupFailures": 8,
+    "passed": 0,
+    "skipped": 173,
+    "reason": "ECONNREFUSED 127.0.0.1:5432"
+  },
+  "testDb": "failed: database unavailable",
+  "docker": "unavailable: executable not installed",
+  "outageSmoke": {
+    "live": 200,
+    "ready": 503,
+    "readyExpected": 503,
+    "unknownApi": 404,
+    "root": 200,
+    "compiledAssets": "passed",
+    "processShutdown": "passed"
+  },
+  "browser": {
+    "data": "synthetic mocked API",
+    "widths": [
+      1440,
+      1280,
+      1024,
+      768,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "dashboardCombinations": 20,
+    "additionalPageLayoutChecks": 90,
+    "realDataAcceptance": "pending",
+    "flows": [
+      "client navigation preserves document",
+      "dirty navigation cancellation",
+      "explicit discard navigation",
+      "browser history",
+      "keyboard command navigation",
+      "theme persistence",
+      "candidate evidence",
+      "stale fallback",
+      "bookmark",
+      "discovery filter restoration",
+      "mock upload transport",
+      "ready/review/failed document states",
+      "explicit corrected review payload and validation provenance",
+      "recruiter ranking",
+      "company",
+      "draft editor",
+      "logout"
+    ],
+    "browserErrors": [],
+    "status": "passed"
+  },
+  "migrationsAdded": [],
+  "unchangedMigrations": 8,
+  "unchangedProtectedFiles": 59,
+  "remoteCI": "pending",
+  "staging": "pending",
+  "fullDefinitionOfDone": "pending native PostgreSQL, Docker and real-data browser acceptance"
+}

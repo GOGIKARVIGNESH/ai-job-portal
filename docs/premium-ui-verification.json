@@ -1,0 +1,98 @@
+{
+  "edition": "Chapter premium UI after M11",
+  "date": "2026-11-05",
+  "node": {
+    "command": "npm run check",
+    "result": "passed",
+    "files": 26,
+    "testsPassed": 335,
+    "failed": 0,
+    "includes": [
+      "Prisma generation",
+      "contracts build",
+      "ESLint zero warnings",
+      "workspace TypeScript checks",
+      "script typecheck",
+      "Vitest",
+      "production builds"
+    ]
+  },
+  "python": {
+    "testsPassed": 87,
+    "skipped": 0,
+    "warnings": 1,
+    "warning": "upstream pypdf add_js deprecation in a negative fixture",
+    "ruff": "passed",
+    "mypy": "passed: 9 source files",
+    "frozenSync": "passed",
+    "privateOriginalPdfAvailable": true
+  },
+  "schemaValidation": "passed",
+  "nativePostgreSQL": {
+    "attempted": true,
+    "suiteSetupFailures": 8,
+    "testsSkipped": 173,
+    "testsPassed": 0,
+    "reason": "ECONNREFUSED 127.0.0.1:5432"
+  },
+  "databaseDiagnostic": "attempted: failed; database unavailable",
+  "dockerCompose": "attempted: docker command unavailable",
+  "runtimeOutageCheck": {
+    "live": 200,
+    "ready": 503,
+    "unknownApi": 404,
+    "root": 200,
+    "assets": "passed",
+    "workerStartShutdown": "passed",
+    "apiShutdown": "passed"
+  },
+  "browser": {
+    "status": "passed",
+    "mode": "synthetic API responses, real Chromium and built web assets",
+    "dashboardLayouts": 20,
+    "pageLayouts": 90,
+    "publicAndAuthLayouts": 20,
+    "totalLayoutChecks": 130,
+    "browserErrors": [],
+    "flows": [
+      "client navigation preserves document",
+      "dirty navigation cancellation",
+      "explicit discard navigation",
+      "browser history",
+      "keyboard command navigation",
+      "theme persistence",
+      "candidate evidence",
+      "stale fallback",
+      "bookmark",
+      "discovery filter restoration",
+      "mock upload transport",
+      "ready/review/failed document states",
+      "explicit corrected review payload and validation provenance",
+      "recruiter ranking",
+      "company",
+      "draft editor",
+      "logout",
+      "public search query handoff",
+      "candidate/recruiter journey registration defaults",
+      "reduced motion"
+    ],
+    "widths": [
+      1440,
+      1280,
+      1024,
+      768,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "remoteCI": "pending",
+  "staging": "pending",
+  "realDataBrowser": "pending local acceptance",
+  "migrationsAdded": [],
+  "migrationsModified": [],
+  "protectedBaselineFilesUnchanged": 91,
+  "M12Started": false
+}

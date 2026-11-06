@@ -1,0 +1,218 @@
+# Standalone production stack. Do not merge with local compose.yaml.
+name: job-portal
+services:
+  db:
+    networks:
+    - default
+    - private-workers
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
+    - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/001-vector.sql:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    stop_grace_period: 45s
+    security_opt:
+    - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    pids_limit: 256
+    mem_limit: 1536m
+    cpus: 1
+  migrate:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+      target: migrate
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?run setup-env.py}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?run setup-env.py}
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    init: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgresql://jp_api:${API_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      AUTH_RATE_SECRET: ${AUTH_RATE_SECRET:?run setup-env.py}
+      APP_ORIGIN: https://${PUBLIC_HOST:?set PUBLIC_HOST}
+      COOKIE_SECURE: 'true'
+      TRUST_PROXY: 172.29.88.2/32
+      LOG_LEVEL: info
+      RESEND_API_KEY: ${RESEND_API_KEY:?configure verified sender}
+      MAIL_FROM: ${MAIL_FROM:?configure verified sender}
+      REQUIRE_VERIFIED_EMAIL: 'true'
+      CLAMAV_HOST: scanner
+      CLAMAV_PORT: '3310'
+      OPERATOR_NAME: ${OPERATOR_NAME:?set operator identity}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:?set monitored address}
+      RESUME_UPLOADS_PER_HOUR: ${RESUME_UPLOADS_PER_HOUR:-10}
+      RESUME_STORAGE_ROOT: /private/resumes
+      RESUME_DRAFT_DAYS: ${RESUME_DRAFT_DAYS:-30}
+    volumes:
+    - resume-data:/private/resumes
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      scanner:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+    - default
+    - edge
+    restart: unless-stopped
+    stop_grace_period: 45s
+    security_opt:
+    - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    pids_limit: 256
+    mem_limit: 768m
+    cpus: 1
+  worker:
+    networks:
+    - private-workers
+    build:
+      context: .
+      dockerfile: infra/worker.Dockerfile
+    init: true
+    environment:
+      DATABASE_URL: postgresql://jp_worker:${WORKER_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      WORKER_POLL_SECONDS: 10
+      RESUME_FAILED_HOURS: ${RESUME_FAILED_HOURS:-24}
+      RESUME_ORPHAN_HOURS: ${RESUME_ORPHAN_HOURS:-24}
+      RESUME_STORAGE_ROOT: /private/resumes
+      RESUME_DRAFT_DAYS: ${RESUME_DRAFT_DAYS:-30}
+    volumes:
+    - resume-data:/private/resumes
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -m
+      - job_portal_worker
+      - --check
+      interval: 20s
+      timeout: 8s
+      retries: 5
+    restart: unless-stopped
+    stop_grace_period: 45s
+    security_opt:
+    - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+  scanner:
+    image: clamav/clamav:1.4.6
+    restart: unless-stopped
+    networks:
+    - edge
+    - default
+    volumes:
+    - scanner-data:/var/lib/clamav
+    mem_limit: 2g
+    cpus: 1
+    pids_limit: 128
+    security_opt:
+    - no-new-privileges:true
+    healthcheck:
+      test:
+      - CMD
+      - clamdcheck.sh
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 180s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  edge:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    networks:
+      edge:
+        ipv4_address: 172.29.88.2
+    ports:
+    - 80:80
+    - 443:443
+    - 443:443/udp
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?set PUBLIC_HOST}
+      ACME_EMAIL: ${ACME_EMAIL:?set certificate contact}
+    volumes:
+    - ./infra/production/Caddyfile:/etc/caddy/Caddyfile:ro
+    - caddy-data:/data
+    - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    security_opt:
+    - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  postgres-data: null
+  resume-data: null
+  scanner-data: {}
+  caddy-data: {}
+  caddy-config: {}
+networks:
+  default:
+    internal: true
+  private-workers:
+    internal: true
+  edge:
+    ipam:
+      config:
+      - subnet: 172.29.88.0/24

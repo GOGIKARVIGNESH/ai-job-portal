@@ -1,0 +1,25 @@
+// @vitest-environment jsdom
+import {it,expect,vi,beforeEach,afterEach} from 'vitest';
+import {render,screen,cleanup,fireEvent} from '@testing-library/react';
+import {jobWriteSchema,emptyProfile,type Job} from '@job-portal/contracts';
+import {scoreJob} from '../../api/src/matching/score';
+import {hybrid} from '../../api/src/matching/hybrid';
+import {MatchMeter} from '../src/recommendations/MatchMeter';
+import {JobOverview} from '../src/jobs/JobOverview';
+import {InfoDialog} from '../src/ui/InfoDialog';
+import * as applications from '../src/applications/api';
+vi.mock('../src/applications/api');
+const skill={id:'11111111-1111-4111-8111-111111111111',canonicalName:'React',category:'technical'};
+const job:Job={...jobWriteSchema.parse({title:'Developer',description:'Build apps'}),id:'job',status:'open',version:1,createdAt:'2026-01-01',publishedAt:'2026-01-01',requiredSkills:[skill],preferredSkills:[],company:{id:'company',name:'Team',description:'Team description',website:null,city:null,country:null}};
+const user={id:'user',displayName:'Candidate',role:'candidate' as const,email:'candidate@example.test'};
+const profile={...emptyProfile('Candidate'),confirmedAt:'2026-01-01',skillIds:[skill.id],skills:[skill],version:1};
+const match=hybrid(scoreJob(profile,job,'2026-11'),{id:job.id,status:'ready',score:.8});
+beforeEach(()=>{vi.mocked(applications.resumes).mockResolvedValue([]);vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({data:match})}));});
+afterEach(()=>{cleanup();vi.unstubAllGlobals();vi.restoreAllMocks();});
+it('labels hybrid alignment as a heuristic and shows semantic contribution',()=>{render(<MatchMeter match={match}/>);expect(screen.getByText('Hybrid alignment')).toBeTruthy();expect(screen.getByText(/not a qualification or hiring prediction/)).toBeTruthy();expect(screen.getByText(/25% contribution/)).toBeTruthy();expect(screen.getByRole('meter').getAttribute('value')).toBe(String(match.hybridScore));});
+it('makes stale evidence fallback visible',()=>{render(<MatchMeter match={hybrid(scoreJob(profile,job,'2026-11'),{id:'job',status:'stale',score:null})}/>);expect(screen.getByText(/Semantic evidence: stale/)).toBeTruthy();expect(screen.getByText('Structured alignment')).toBeTruthy();});
+it('does not fetch private matching for a public visitor',()=>{render(<JobOverview job={job} user={null}/>);expect(fetch).not.toHaveBeenCalled();expect(screen.getByRole('link',{name:'Sign in to apply'}).getAttribute('href')).toContain('/signin?next=');});
+it('does not fetch matching for a recruiter',()=>{render(<JobOverview job={job} user={{...user,role:'recruiter'}}/>);expect(fetch).not.toHaveBeenCalled();expect(screen.queryByRole('button',{name:'Review application'})).toBeNull();});
+it('shows candidate evidence beside real application controls',async()=>{render(<JobOverview job={job} user={user}/>);expect(await screen.findByRole('heading',{name:'Your alignment'})).toBeTruthy();expect(fetch).toHaveBeenCalledWith('/api/v1/jobs/job/match',expect.objectContaining({cache:'no-store'}));expect(screen.getByRole('button',{name:'Save job'})).toBeTruthy();});
+it('keeps job detail usable if matching fails',async()=>{vi.mocked(fetch).mockRejectedValue(new Error('Offline'));render(<JobOverview job={job} user={user}/>);expect(await screen.findByText(/Matching is unavailable/)).toBeTruthy();expect(screen.getByRole('button',{name:'Save job'})).toBeTruthy();});
+it('opens a labelled information dialog with a close action',()=>{const show=vi.fn(function(this:HTMLDialogElement){this.open=true;});Object.defineProperty(HTMLDialogElement.prototype,'showModal',{value:show,configurable:true});render(<InfoDialog label="How matching works"><p>Evidence matters.</p></InfoDialog>);fireEvent.click(screen.getByRole('button',{name:'How matching works'}));expect(show).toHaveBeenCalledOnce();expect(screen.getByRole('dialog',{name:'How matching works'})).toBeTruthy();expect(screen.getByRole('button',{name:'Close'})).toBeTruthy();});

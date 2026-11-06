@@ -1,0 +1,101 @@
+
+name: job-portal
+
+services:
+  db:
+    networks: [default, private-workers]
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/001-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+      target: migrate
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?run setup-env.py}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?run setup-env.py}
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    init: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgresql://jp_api:${API_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      AUTH_RATE_SECRET: ${AUTH_RATE_SECRET:?run setup-env.py}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      LOG_LEVEL: info
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      REQUIRE_VERIFIED_EMAIL: ${REQUIRE_VERIFIED_EMAIL:-false}
+      CLAMAV_HOST: ${CLAMAV_HOST:-}
+      CLAMAV_PORT: ${CLAMAV_PORT:-3310}
+      OPERATOR_NAME: ${OPERATOR_NAME:-}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+      RESUME_UPLOADS_PER_HOUR: ${RESUME_UPLOADS_PER_HOUR:-10}
+      RESUME_STORAGE_ROOT: /private/resumes
+      RESUME_DRAFT_DAYS: ${RESUME_DRAFT_DAYS:-30}
+    volumes:
+      - resume-data:/private/resumes
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      db: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    networks: [private-workers]
+    build:
+      context: .
+      dockerfile: infra/worker.Dockerfile
+    init: true
+    environment:
+      DATABASE_URL: postgresql://jp_worker:${WORKER_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      WORKER_POLL_SECONDS: 10
+      RESUME_FAILED_HOURS: ${RESUME_FAILED_HOURS:-24}
+      RESUME_ORPHAN_HOURS: ${RESUME_ORPHAN_HOURS:-24}
+      RESUME_STORAGE_ROOT: /private/resumes
+      RESUME_DRAFT_DAYS: ${RESUME_DRAFT_DAYS:-30}
+    volumes:
+      - resume-data:/private/resumes
+    depends_on:
+      db: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-m", "job_portal_worker", "--check"]
+      interval: 20s
+      timeout: 8s
+      retries: 5
+
+volumes:
+  postgres-data:
+  resume-data:
+
+networks:
+  private-workers:
+    internal: true

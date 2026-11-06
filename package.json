@@ -1,0 +1,48 @@
+{
+  "name": "job-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @job-portal/api",
+    "dev:web": "npm run dev -w @job-portal/web",
+    "build": "npm run build -w @job-portal/contracts && npm run build -w @job-portal/api && npm run build -w @job-portal/web",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:db": "node --env-file=.env scripts/check-db.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run db:generate && npm run build -w @job-portal/contracts && npm run lint && npm run typecheck && npm run check:scripts && npm test && npm run build",
+    "db:generate": "prisma generate --schema apps/api/prisma/schema.prisma",
+    "db:migrate": "node --env-file=.env scripts/migrate.mjs",
+    "db:seed": "node --env-file=.env scripts/seed.mjs",
+    "auth:cleanup": "node --env-file=.env scripts/cleanup-auth.mjs",
+    "test:integration": "node --env-file=.env scripts/test-integration.mjs",
+    "m6:resume-fixture": "node --env-file=.env scripts/m6-resume-fixture.mjs",
+    "check:scripts": "tsc --allowJs --checkJs --noEmit --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck scripts/m6-resume-fixture.mjs scripts/check-restore.mjs scripts/operations-status.mjs",
+    "evaluate:m8": "node --import tsx scripts/evaluate-m8.ts",
+    "evaluate:m9": "node --import tsx scripts/evaluate-m9.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "typescript-eslint": "8.72.1",
+    "typescript": "5.9.3",
+    "vitest": "5.0.5",
+    "tsx": "4.23.15",
+    "@types/node": "24.10.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.1",
+    "deepmerge-ts": "8.0.0"
+  }
+}

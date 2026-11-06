@@ -1,0 +1,244 @@
+{
+  "fixtureSha256": "e98ba287c697a4e21a54703a9329b22502a7341ee22e681d6d490bb67d5c12bf",
+  "labelSource": "Assistant-authored synthetic oracle; not human or blind evaluation. No weights tuned against these labels.",
+  "coverage": {
+    "candidates": 30,
+    "jobs": 100,
+    "pairs": 3000,
+    "developmentCandidates": 20,
+    "heldOutCandidates": 10,
+    "independentHumanLabels": 0
+  },
+  "development": [
+    {
+      "algorithm": "keyword",
+      "candidates": 20,
+      "precisionAt5": 0.8799999999999999,
+      "ndcgAt10": 0.8726353597057109
+    },
+    {
+      "algorithm": "normalized_skills",
+      "candidates": 20,
+      "precisionAt5": 0.9,
+      "ndcgAt10": 0.8627939225288508
+    },
+    {
+      "algorithm": "tfidf",
+      "candidates": 20,
+      "precisionAt5": 1,
+      "ndcgAt10": 0.9450354759743252
+    },
+    {
+      "algorithm": "structured_v1",
+      "candidates": 20,
+      "precisionAt5": 0.95,
+      "ndcgAt10": 0.9705682252711512
+    }
+  ],
+  "heldOut": [
+    {
+      "algorithm": "keyword",
+      "candidates": 10,
+      "precisionAt5": 0.9800000000000001,
+      "ndcgAt10": 0.9855159524765181
+    },
+    {
+      "algorithm": "normalized_skills",
+      "candidates": 10,
+      "precisionAt5": 0.9,
+      "ndcgAt10": 0.9289163851030405
+    },
+    {
+      "algorithm": "tfidf",
+      "candidates": 10,
+      "precisionAt5": 0.9,
+      "ndcgAt10": 0.941991667443556
+    },
+    {
+      "algorithm": "structured_v1",
+      "candidates": 10,
+      "precisionAt5": 1,
+      "ndcgAt10": 0.9913416658897773
+    }
+  ],
+  "perRole": {
+    "Frontend": [
+      {
+        "algorithm": "keyword",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "tfidf",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Backend": [
+      {
+        "algorithm": "keyword",
+        "candidates": 1,
+        "precisionAt5": 0.8,
+        "ndcgAt10": 0.8551595247651801
+      },
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 1,
+        "precisionAt5": 0.8,
+        "ndcgAt10": 0.7745542150242183
+      },
+      {
+        "algorithm": "tfidf",
+        "candidates": 1,
+        "precisionAt5": 0,
+        "ndcgAt10": 0.4199166744355605
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 1,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Full-stack": [
+      {
+        "algorithm": "keyword",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "tfidf",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Data": [
+      {
+        "algorithm": "keyword",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 0.6,
+        "ndcgAt10": 0.7793895591545574
+      },
+      {
+        "algorithm": "tfidf",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 0.9567083294488865
+      }
+    ],
+    "QA": [
+      {
+        "algorithm": "keyword",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 0.9779152588485369
+      },
+      {
+        "algorithm": "tfidf",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ],
+    "Cloud": [
+      {
+        "algorithm": "keyword",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "normalized_skills",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "tfidf",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      },
+      {
+        "algorithm": "structured_v1",
+        "candidates": 2,
+        "precisionAt5": 1,
+        "ndcgAt10": 1
+      }
+    ]
+  },
+  "gapCorrectness": {
+    "correct": 3000,
+    "total": 3000
+  },
+  "evidenceConsistency": {
+    "correct": 3000,
+    "total": 3000
+  },
+  "skillExtractionPrecisionRecall": "Not measured: M8 consumes already confirmed catalog skills; parser precision/recall needs separately labeled extraction data.",
+  "semanticOnlyHybrid": "Not implemented; M9. No release-gate claim.",
+  "elapsedMs": 562.6360649999999,
+  "memoryRssBytes": 319918080,
+  "scoringBenchmark": {
+    "jobs": 5000,
+    "candidates": 1,
+    "warmRuns": 10,
+    "p95Ms": 52.063627999999994,
+    "includesDatabaseOrHTTP": false,
+    "node": "v24.22.1",
+    "platform": "linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  }
+}

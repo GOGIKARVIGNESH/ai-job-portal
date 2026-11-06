@@ -1,0 +1,458 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  candidate
+  recruiter
+}
+
+enum AccountState {
+  active
+  suspended
+}
+
+enum JobStatus {
+  draft
+  open
+  closed
+  archived
+}
+
+enum ApplicationStatus {
+  submitted
+  reviewing
+  shortlisted
+  interviewing
+  offered
+  hired
+  rejected
+  withdrawn
+}
+
+enum SkillImportance {
+  required
+  preferred
+}
+
+enum TaskState {
+  queued
+  processing
+  succeeded
+  failed
+}
+
+enum ResumeStatus {
+  uploaded
+  processing
+  needs_review
+  ready
+  failed
+  manual_review
+}
+
+model User {
+  id              String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email           String                   @db.VarChar(254)
+  emailNormalized String                   @unique @map("email_normalized") @db.VarChar(254)
+  displayName     String                   @map("display_name") @db.VarChar(100)
+  passwordHash    String                   @map("password_hash")
+  role            Role
+  state           AccountState             @default(active)
+  emailVerifiedAt DateTime?                @map("email_verified_at") @db.Timestamptz(6)
+  createdAt       DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  sessions        Session[]
+  authTokens      AuthToken[]
+  candidate       CandidateProfile?
+  recruiter       RecruiterProfile?
+  company         Company?
+  statusEvents    ApplicationStatusEvent[]
+
+  @@map("users")
+}
+
+model Session {
+  id                String   @id @db.VarChar(64)
+  userId            String?  @map("user_id") @db.Uuid
+  csrfToken         String   @map("csrf_token") @db.VarChar(64)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  idleExpiresAt     DateTime @map("idle_expires_at") @db.Timestamptz(6)
+  absoluteExpiresAt DateTime @map("absolute_expires_at") @db.Timestamptz(6)
+  user              User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([idleExpiresAt])
+  @@index([absoluteExpiresAt])
+  @@map("sessions")
+}
+
+model AuthToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.VarChar(64)
+  purpose   String    @db.VarChar(32)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_tokens")
+}
+
+model AuthRateLimit {
+  key       String   @id @db.VarChar(64)
+  count     Int      @default(1)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@map("auth_rate_limits")
+}
+
+model CandidateProfile {
+  userId                  String                   @id @map("user_id") @db.Uuid
+  summary                 String                   @default("")
+  targetRole              String?                  @map("target_role")
+  locationCity            String?                  @map("location_city")
+  locationCountry         String?                  @map("location_country")
+  remotePreference        String?                  @map("remote_preference")
+  preferredJobTypes       String[]                 @default([]) @map("preferred_job_types")
+  preferredRoleCategories String[]                 @default([]) @map("preferred_role_categories")
+  version                 Int                      @default(1)
+  confirmedAt             DateTime?                @map("confirmed_at") @db.Timestamptz(6)
+  user                    User                     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  education               CandidateEducation[]
+  experience              CandidateExperience[]
+  projects                CandidateProject[]
+  certifications          CandidateCertification[]
+  skills                  CandidateSkill[]
+  resumes                 Resume[]
+  applications            Application[]
+  savedJobs               SavedJob[]
+  embedding               CandidateEmbedding?
+
+  @@map("candidate_profiles")
+}
+
+model CandidateEducation {
+  position Int @default(0)
+  id                 String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  candidateId        String           @map("candidate_id") @db.Uuid
+  qualificationLevel String           @map("qualification_level")
+  field              String
+  institution        String
+  startDate          DateTime?        @map("start_date") @db.Date
+  endDate            DateTime?        @map("end_date") @db.Date
+  ongoing            Boolean          @default(false)
+  candidate          CandidateProfile @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([candidateId, position, id])
+  @@map("candidate_education")
+}
+
+model CandidateExperience {
+  position Int @default(0)
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  candidateId  String           @map("candidate_id") @db.Uuid
+  title        String
+  organization String
+  kind         String
+  startDate    DateTime?        @map("start_date") @db.Date
+  endDate      DateTime?        @map("end_date") @db.Date
+  ongoing      Boolean          @default(false)
+  description  String
+  candidate    CandidateProfile @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([candidateId, position, id])
+  @@map("candidate_experience")
+}
+
+model CandidateProject {
+  position Int @default(0)
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  candidateId String           @map("candidate_id") @db.Uuid
+  title       String
+  description String
+  url         String?
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([candidateId, position, id])
+  @@map("candidate_projects")
+}
+
+model CandidateCertification {
+  position Int @default(0)
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  candidateId String           @map("candidate_id") @db.Uuid
+  name        String
+  issuer      String
+  issuedDate  DateTime?        @map("issued_date") @db.Date
+  url         String?
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([candidateId, position, id])
+  @@map("candidate_certifications")
+}
+
+model RecruiterProfile {
+  userId String  @id @map("user_id") @db.Uuid
+  title  String?
+  user   User    @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@map("recruiter_profiles")
+}
+
+model Company {
+  id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ownerUserId String  @unique @map("owner_user_id") @db.Uuid
+  name        String
+  description String  @default("")
+  website     String?
+  city        String?
+  country     String?
+  version     Int     @default(1)
+  owner       User    @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  jobs        Job[]
+
+  @@map("companies")
+}
+
+model Skill {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  canonicalName   String           @map("canonical_name")
+  normalizedName  String           @unique @map("normalized_name")
+  category        String
+  aliases         SkillAlias[]
+  candidateSkills CandidateSkill[]
+  jobSkills       JobSkill[]
+
+  @@map("skills")
+}
+
+model SkillAlias {
+  normalizedAlias String @id @map("normalized_alias")
+  skillId         String @map("skill_id") @db.Uuid
+  skill           Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([skillId])
+  @@map("skill_aliases")
+}
+
+model CandidateSkill {
+  candidateId String           @map("candidate_id") @db.Uuid
+  skillId     String           @map("skill_id") @db.Uuid
+  source      String
+  confirmedAt DateTime?        @map("confirmed_at") @db.Timestamptz(6)
+  evidenceRef String?          @map("evidence_ref")
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+  skill       Skill            @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([candidateId, skillId])
+  @@index([skillId])
+  @@map("candidate_skills")
+}
+
+model Job {
+  id                  String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId           String        @map("company_id") @db.Uuid
+  title               String        @default("") @db.VarChar(160)
+  description         String        @default("")
+  roleCategory        String?       @map("role_category")
+  city                String?
+  country             String?
+  workMode            String?       @map("work_mode")
+  jobType             String?       @map("job_type")
+  minExperienceMonths Int           @default(0) @map("min_experience_months")
+  maxExperienceMonths Int?          @map("max_experience_months")
+  experienceRequired  Boolean       @default(false) @map("experience_required")
+  educationLevel      String?       @map("education_level")
+  educationField      String?       @map("education_field")
+  salaryMin           Decimal?      @map("salary_min") @db.Decimal(14, 2)
+  salaryMax           Decimal?      @map("salary_max") @db.Decimal(14, 2)
+  currency            String?       @db.VarChar(3)
+  salaryPeriod        String?       @map("salary_period")
+  status              JobStatus     @default(draft)
+  version             Int           @default(1)
+  publishedAt         DateTime?     @map("published_at") @db.Timestamptz(6)
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  searchDocument      Unsupported("tsvector") @default(dbgenerated("''::tsvector")) @map("search_document")
+  company             Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  skills              JobSkill[]
+  applications        Application[]
+  savedBy             SavedJob[]
+  embedding           JobEmbedding?
+
+  @@index([companyId, createdAt, id])
+  @@map("jobs")
+}
+
+model JobSkill {
+  jobId      String          @map("job_id") @db.Uuid
+  skillId    String          @map("skill_id") @db.Uuid
+  importance SkillImportance
+  job        Job             @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  skill      Skill           @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([jobId, skillId])
+  @@index([skillId])
+  @@map("job_skills")
+}
+
+model Resume {
+  id               String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  version          Int                @default(1)
+  safeFile         Boolean            @default(false) @map("safe_file")
+  safeErrorCode    String?            @map("safe_error_code")
+  reviewedProfile Json?              @map("reviewed_profile")
+  reviewedAt      DateTime?          @map("reviewed_at") @db.Timestamptz(6)
+  candidateId      String             @map("candidate_id") @db.Uuid
+  objectKey        String             @unique @map("object_key")
+  originalFilename String             @map("original_filename")
+  mediaType        String             @map("media_type")
+  byteSize         Int                @map("byte_size")
+  sha256           String             @db.VarChar(64)
+  status           ResumeStatus       @default(uploaded)
+  deletedAt        DateTime?          @map("deleted_at") @db.Timestamptz(6)
+  createdAt        DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  candidate        CandidateProfile   @relation(fields: [candidateId], references: [userId], onDelete: Restrict)
+  extractions      ResumeExtraction[]
+  applications     Application[]
+
+  @@unique([id, candidateId])
+  @@index([candidateId])
+  @@index([candidateId, createdAt(sort: Desc), id], map: "resume_owner_created")
+  @@map("resumes")
+}
+
+model ResumeExtraction {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resumeId        String   @map("resume_id") @db.Uuid
+  parserVersion   String   @map("parser_version")
+  proposedProfile Json     @map("proposed_profile")
+  evidence        Json
+  warnings        Json
+  expiresAt       DateTime @map("expires_at") @db.Timestamptz(6)
+  resume          Resume   @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+
+  @@index([resumeId])
+  @@index([expiresAt])
+  @@unique([resumeId, parserVersion], map: "resume_extraction_parser_unique")
+  @@map("resume_extractions")
+}
+
+model Application {
+  id               String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  candidateId      String                   @map("candidate_id") @db.Uuid
+  jobId            String                   @map("job_id") @db.Uuid
+  resumeId         String                   @map("resume_id") @db.Uuid
+  status           ApplicationStatus        @default(submitted)
+  version          Int                      @default(1)
+  submittedProfile Json                     @map("submitted_profile")
+  submittedJob     Json                     @map("submitted_job")
+  submittedAt      DateTime                 @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  candidate        CandidateProfile         @relation(fields: [candidateId], references: [userId], onDelete: Restrict)
+  job              Job                      @relation(fields: [jobId], references: [id], onDelete: Restrict)
+  resume           Resume                   @relation(fields: [resumeId, candidateId], references: [id, candidateId], onDelete: Restrict)
+  events           ApplicationStatusEvent[]
+  embedding        ApplicationEmbedding?
+
+  @@unique([candidateId, jobId])
+  @@index([candidateId, submittedAt, id])
+  @@index([jobId, status, submittedAt, id])
+  @@index([resumeId, candidateId])
+  @@map("applications")
+}
+
+model ApplicationStatusEvent {
+  sequence      Int @default(1)
+  id            String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  applicationId String             @map("application_id") @db.Uuid
+  actorUserId   String             @map("actor_user_id") @db.Uuid
+  fromStatus    ApplicationStatus? @map("from_status")
+  toStatus      ApplicationStatus  @map("to_status")
+  createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  application   Application        @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  actor         User               @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@unique([applicationId, sequence])
+  @@index([applicationId, createdAt])
+  @@index([actorUserId])
+  @@map("application_status_events")
+}
+
+model SavedJob {
+  candidateId String           @map("candidate_id") @db.Uuid
+  jobId       String           @map("job_id") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+  job         Job              @relation(fields: [jobId], references: [id], onDelete: Restrict)
+
+  @@id([candidateId, jobId])
+  @@index([jobId])
+  @@map("saved_jobs")
+}
+
+model CandidateEmbedding {
+  candidateId   String                     @id @map("candidate_id") @db.Uuid
+  sourceVersion Int                        @map("source_version")
+  modelRevision String                     @map("model_revision")
+  inputHash     String                     @map("input_hash")
+  embedding     Unsupported("vector(384)")
+  createdAt     DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  candidate     CandidateProfile           @relation(fields: [candidateId], references: [userId], onDelete: Cascade)
+
+  @@map("candidate_embeddings")
+}
+
+model JobEmbedding {
+  jobId         String                     @id @map("job_id") @db.Uuid
+  sourceVersion Int                        @map("source_version")
+  modelRevision String                     @map("model_revision")
+  inputHash     String                     @map("input_hash")
+  embedding     Unsupported("vector(384)")
+  createdAt     DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  job           Job                        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@map("job_embeddings")
+}
+
+model ApplicationEmbedding {
+  applicationId String                     @id @map("application_id") @db.Uuid
+  snapshotHash  String                     @map("snapshot_hash")
+  modelRevision String                     @map("model_revision")
+  embedding     Unsupported("vector(384)")
+  createdAt     DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  application   Application                @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("application_embeddings")
+}
+
+model ProcessingTask {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind              String
+  targetId          String    @map("target_id") @db.Uuid
+  sourceVersion     Int       @map("source_version")
+  processingVersion String    @map("processing_version")
+  state             TaskState @default(queued)
+  attemptCount      Int       @default(0) @map("attempt_count")
+  runAfter          DateTime  @default(now()) @map("run_after") @db.Timestamptz(6)
+  leaseUntil        DateTime? @map("lease_until") @db.Timestamptz(6)
+  dedupeKey         String    @unique @map("dedupe_key")
+  safeErrorCode     String?   @map("safe_error_code")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([state, runAfter])
+  @@index([leaseUntil])
+  @@map("processing_tasks")
+}

@@ -1,0 +1,8 @@
+# M12 audit and release plan
+Authoritative baseline: Chapter Premium UI ZIP SHA256 a4db3a1c29ddfe042cb35faaceb32cde98d3d01bf21ed0980f8f3e33d44e405a. The 5 November M12 master instructions supersede historical milestone stops. The user's Windows database/volumes are not available in Work.
+
+The inspected baseline contains authentication, profile/company ownership, jobs/search, applications/bookmarks, private resume processing, structured/semantic matching, immutable recruiter ranking, overview analytics and a functional Chapter interface. Recovery and verification APIs reserved by M1 were missing. Production HTTPS, consistent backup/restore tooling and live acceptance were absent. Typography was serif-heavy with oversized decorative compositions.
+
+Priority 1: additive hashed account-token functions, single-use reset/session revocation, verification, bounded email integration, concurrency regression tests; preserve local compatibility. Priority 2: private scanner integration and production HTTPS/least-privilege topology, backup/restore safeguards, monitoring and operator runbooks. Priority 3: locally hosted Geist, compact shared typography and functional page refinement. Priority 4: unchanged migration hashes, all available tests, real database attempts, browser inspection and cumulative packaging.
+
+A workspace reset occurred during implementation. The source was recovered from the exact baseline. Earlier test observations remain historical; recovered source must be tested anew before release. No Windows data was accessed or modified. Release states remain distinct: implemented, locally verified, deployed, production verified and launch approved.

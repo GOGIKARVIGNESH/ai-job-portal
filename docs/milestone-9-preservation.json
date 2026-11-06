@@ -1,0 +1,41 @@
+{
+  "baselineCommit": "df0a89fb02aada880d27f1c1f49711622af2ead2",
+  "previousMigrations": [
+    {
+      "migration": "202611010001_initial",
+      "sha256": "f49127280463b588444792adb1d26a4b9367466d7955a099e9ff3779737fd9fc",
+      "unchanged": true
+    },
+    {
+      "migration": "202611010002_integrity",
+      "sha256": "0e8e9fc0819e18158b509eb7add6ddc85198fd6c72de6fa6b0d7e37a338a4f8f",
+      "unchanged": true
+    },
+    {
+      "migration": "202611010003_profiles_companies",
+      "sha256": "5f8c85e7bd7afae58aeb2b92a5d4f70af88b9b28df9f28e9b57f3e7af75467c7",
+      "unchanged": true
+    },
+    {
+      "migration": "202611010004_jobs_search",
+      "sha256": "97245785f4d0b82ee51c47854963e077660bd4fb3d6c1c4ee3dc3856b30c4271",
+      "unchanged": true
+    },
+    {
+      "migration": "202611020005_applications_bookmarks",
+      "sha256": "c1ec312a01c94df059fb5986ed6b0675430c14b2c474f1c3137da06827f05889",
+      "unchanged": true
+    },
+    {
+      "migration": "202611020006_resume_lock",
+      "sha256": "e268e7544e4d2856f0cac77d07b8b074087fd46baada571646c096b326f7af86",
+      "unchanged": true
+    },
+    {
+      "migration": "202611020007_resume_pipeline",
+      "sha256": "1b21c80168e390536736bea83bd5d592b2fbcf58a7b95ac74c02d5b91f12b285",
+      "unchanged": true
+    }
+  ],
+  "unchangedProtectedSourcesAndTests": 55
+}

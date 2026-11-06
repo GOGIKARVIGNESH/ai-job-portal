@@ -1,0 +1,245 @@
+{
+  "baselineArchiveSha256": "9b000817926c409f25611fa5efe9d11acacf8913e6082badf1c5818c3151c4e1",
+  "allProtectedFilesUnchanged": true,
+  "protectedCount": 59,
+  "migrationCount": 8,
+  "newMigrations": [],
+  "files": [
+    {
+      "path": "apps/api/prisma/README.md",
+      "sha256": "a4f921ad2fa9d93ef2c14449e567315841afe79b84c7d22614ffaf897416d7ec"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611010001_initial/migration.sql",
+      "sha256": "f49127280463b588444792adb1d26a4b9367466d7955a099e9ff3779737fd9fc"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611010002_integrity/migration.sql",
+      "sha256": "0e8e9fc0819e18158b509eb7add6ddc85198fd6c72de6fa6b0d7e37a338a4f8f"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611010003_profiles_companies/migration.sql",
+      "sha256": "5f8c85e7bd7afae58aeb2b92a5d4f70af88b9b28df9f28e9b57f3e7af75467c7"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611010004_jobs_search/migration.sql",
+      "sha256": "97245785f4d0b82ee51c47854963e077660bd4fb3d6c1c4ee3dc3856b30c4271"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611020005_applications_bookmarks/migration.sql",
+      "sha256": "c1ec312a01c94df059fb5986ed6b0675430c14b2c474f1c3137da06827f05889"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611020006_resume_lock/migration.sql",
+      "sha256": "e268e7544e4d2856f0cac77d07b8b074087fd46baada571646c096b326f7af86"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611020007_resume_pipeline/migration.sql",
+      "sha256": "1b21c80168e390536736bea83bd5d592b2fbcf58a7b95ac74c02d5b91f12b285"
+    },
+    {
+      "path": "apps/api/prisma/migrations/202611030009_semantic_matching/migration.sql",
+      "sha256": "5247875be3d95a20171954c852a4331b40378dd6c752eb318415c6d5af245642"
+    },
+    {
+      "path": "apps/api/prisma/migrations/migration_lock.toml",
+      "sha256": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "sha256": "243319af8c443e9d1410203638ff8c01a97742b4e0caccdf38a6fa2885c5399b"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "sha256": "55587aaca33460f746c235deba3f62b24e353320fd8c6c3433e8712acb7083d9"
+    },
+    {
+      "path": "apps/api/src/applications/prisma-store.ts",
+      "sha256": "67f56c6a34030650ebbcc34badb15a23fa6567c52cdf22c0f272df97fb780650"
+    },
+    {
+      "path": "apps/api/src/applications/routes.ts",
+      "sha256": "31dec0819087e3137f3223000d8b08e62364005a85b4b938ac9724a5c3650431"
+    },
+    {
+      "path": "apps/api/src/applications/store.ts",
+      "sha256": "d75901bdad2dc8506e222e0ad479afda597ce0eeb0056e47781b8bb989af472e"
+    },
+    {
+      "path": "apps/api/src/auth/authorization.ts",
+      "sha256": "3f728c0acecaf785d355477d55cc9fbc14d98437e8b52edaeb8816813c2d6013"
+    },
+    {
+      "path": "apps/api/src/auth/password.ts",
+      "sha256": "2221db89e174ba1cafa0c62b7d9a75087d36a534d9a09c0e3a04e68b5c6444d0"
+    },
+    {
+      "path": "apps/api/src/auth/prisma-store.ts",
+      "sha256": "1453610076aee64b0a3b52ca1c1cd3fefc4b6b34f1f80e101745995960a39fd8"
+    },
+    {
+      "path": "apps/api/src/auth/routes.ts",
+      "sha256": "cec9c749d2e79908a54601b4e13dbfecbb70343bf9a39846bb90703336cd93fc"
+    },
+    {
+      "path": "apps/api/src/auth/security.ts",
+      "sha256": "ded801984c63f3001da4c90a8c2bef8ffb5efb7c8809bbcd145db008bb9d1201"
+    },
+    {
+      "path": "apps/api/src/auth/types.ts",
+      "sha256": "d0d3641d4867a86631d0f5e9bd83d1cd4aef83d288ed254bedcf8164d6016afd"
+    },
+    {
+      "path": "apps/api/src/config.ts",
+      "sha256": "003e19cc4b128703a5389411660e8263cf9ccba6483c1f771350386649bc3df8"
+    },
+    {
+      "path": "apps/api/src/db.ts",
+      "sha256": "2bc739801b7191d0269774e970155a64cc83968b4f59446354dfe9700083a644"
+    },
+    {
+      "path": "apps/api/src/errors.ts",
+      "sha256": "346eed51df342b34547aa5f80f215c74e211811efbd3722f1411adf9f81a4ec2"
+    },
+    {
+      "path": "apps/api/src/insights/ranking.ts",
+      "sha256": "89ba2feb44481fa2a05df4643087fe340c55d46521bc0e584ef4dda57b26dcbe"
+    },
+    {
+      "path": "apps/api/src/insights/routes.ts",
+      "sha256": "b3a02db8fbd13338fa754d1deefb96558c1586a632452c9b1290ebed49e6d791"
+    },
+    {
+      "path": "apps/api/src/jobs/prisma-store.ts",
+      "sha256": "436bd39a66fe2107d90989ddbb567b5d28c357b3e1d68625dde876999e61b732"
+    },
+    {
+      "path": "apps/api/src/jobs/routes.ts",
+      "sha256": "340eefea9794e2ea4c3425d4b90bbb4c04a04e492a6c675af8afccab072c9c98"
+    },
+    {
+      "path": "apps/api/src/jobs/store.ts",
+      "sha256": "06269329229682a4c311f3e26109e462df3a74e4b3ce67a665c7113d8fd77826"
+    },
+    {
+      "path": "apps/api/src/matching/hybrid.ts",
+      "sha256": "b46f3e80ad4aef8e5f4435ba966b88894cab12f30592735214826984103d4459"
+    },
+    {
+      "path": "apps/api/src/matching/routes.ts",
+      "sha256": "9dbf2050bfeb66bbb35eb8d3cc4a286a7384c9d65d7d2cb854090402e22d2c34"
+    },
+    {
+      "path": "apps/api/src/matching/score.ts",
+      "sha256": "c00ac436955c6b58ea43ef36f30f6975d868c56b85d986fc5b8e46d812e68ef6"
+    },
+    {
+      "path": "apps/api/src/matching/store.ts",
+      "sha256": "25c544eedd2c76777693c1655a8edc1734690335bda8d46a0603f5175167afeb"
+    },
+    {
+      "path": "apps/api/src/matching/tfidf.ts",
+      "sha256": "3e86871482567b838038155ef8f894bd5c8e369818f6eea210be84ff82f6d61e"
+    },
+    {
+      "path": "apps/api/src/profiles/prisma-store.ts",
+      "sha256": "2426f54b5ab7a03e931c6fba92a96d8582aaf6848ad157db25d12836965ddb1c"
+    },
+    {
+      "path": "apps/api/src/profiles/routes.ts",
+      "sha256": "c620004c245f994c64b3f1f753adfa86c9f8b4220ff7462512c1169b90611344"
+    },
+    {
+      "path": "apps/api/src/profiles/store.ts",
+      "sha256": "a662b3353bd70e1eace0864226281e3a1cc5142b3699bcb0ff22445a8a3490e7"
+    },
+    {
+      "path": "apps/api/src/resumes/routes.ts",
+      "sha256": "35592cacd887d9c58b29a5da3f35d77e8dedb3ea94998375cf097e62ec34c392"
+    },
+    {
+      "path": "apps/api/src/resumes/storage.ts",
+      "sha256": "b6baaf2bba6704fbf569e7d79b05d1593282aebebec3c10c0e5736a31d399e9a"
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "sha256": "3312b6b8353d2ac492b729ce2a1c0092ac2ec369e56c6dfa5208082243dab5d8"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "5edffae35560678ec7f25aae01c1e8907571ba2feb3b468f51c46fcc183c9d34"
+    },
+    {
+      "path": "infra/api.Dockerfile",
+      "sha256": "79be635f0cf7c9fdb8db3f0f7e9cad4e8e43ec1cf71a2392f4fbfc2e30f60870"
+    },
+    {
+      "path": "infra/postgres/init.sql",
+      "sha256": "db9c52a80aa96cd7d49693a02d8131a359754c8f9a3af0bd5d0003e334f2dc8b"
+    },
+    {
+      "path": "infra/worker.Dockerfile",
+      "sha256": "73c121015477fb28a8bdf3edd9e6b8f178400218cee5bde91a475610a663d0de"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "23c6cc2402d2059afb078bc13945ebdc0cf626376f4c833fa11cd128ecd894d2"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha256": "424ac05156bed5272036994d7671a1e8f99a071fc22bd95f5ad4459e986c41b4"
+    },
+    {
+      "path": "packages/contracts/src/applications.ts",
+      "sha256": "ddebad8aad52f987cd5e5ec2e350ec8910c838eb14a3de91da169ee4786020ce"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "142f1ce8d90ee72e6a0df9f6ac34d307c0cc80acef01013e171c5a719d7be38c"
+    },
+    {
+      "path": "packages/contracts/src/jobs.ts",
+      "sha256": "798d336ff32f5df2a1ca2772fda07e5ce8dc9da2f74c40852b73960ec8e13be8"
+    },
+    {
+      "path": "packages/contracts/src/matching.ts",
+      "sha256": "1abf5d61830a788f03a2df6383434c6d9a20a0ae0a0694f631a84733ceb3d313"
+    },
+    {
+      "path": "packages/contracts/src/profiles.ts",
+      "sha256": "d342b05c12c4f7d2bd8c3cbed10adf363191eadcda3f54191c27c059682b5603"
+    },
+    {
+      "path": "packages/contracts/src/resumes.ts",
+      "sha256": "edba116d9775cccee087b0f1f101fbd719b1527580ad0e94f0d57842b42e3569"
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "sha256": "497a59bcea0a88699aed16228f3d08ae5a131a6440fef1a497f954a1cef73803"
+    },
+    {
+      "path": "scripts/migrate.mjs",
+      "sha256": "61aad348335c8a966070b63fa67ca1d7eacb0a701e25d38b440825f380c35240"
+    },
+    {
+      "path": "services/ai-worker/src/job_portal_worker/embedding_pipeline.py",
+      "sha256": "b2c21779f0be14cdb53cb54f2b951d42c5767c7f681a35e366483105364db8ef"
+    },
+    {
+      "path": "services/ai-worker/src/job_portal_worker/pipeline.py",
+      "sha256": "c0b7afefdd1906350dcd361f9987361fb6021afa732dedd9514220426e37d80c"
+    },
+    {
+      "path": "services/ai-worker/src/job_portal_worker/semantic.py",
+      "sha256": "f2d06ae33a7b9a142c371401c5c040b4e5d3b5cf37ba7e4cbf395fa209800022"
+    },
+    {
+      "path": "services/ai-worker/src/job_portal_worker/storage.py",
+      "sha256": "337ef9daceaacb00a69a41651075a52d6c4b2da601717886b7729fd336f92240"
+    },
+    {
+      "path": "services/ai-worker/uv.lock",
+      "sha256": "0c4df1c0abfd7afe8879d00d07fc15789fbdf1851369729a22cd5a6fe50fe80a"
+    }
+  ]
+}
