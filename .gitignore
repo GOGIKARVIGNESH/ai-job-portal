@@ -24,10 +24,10 @@ verification/
 backups/
 
 # Private uploaded files
-uploads/
-resumes/
-storage/
-
+# Keep application source folders such as src/resumes and src/storage trackable.
+# Ignore only private runtime data locations.
+**/uploads/
+**/.private/
 # Local credentials
 *.pem
 *.key
