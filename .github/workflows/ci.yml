@@ -75,16 +75,28 @@ jobs:
       - name: Start Docker services
         run: docker compose up --build --wait --wait-timeout 180
 
-      - name: Run PostgreSQL integration tests
+      - name: Configure CI database connections
         shell: bash
         run: |
           DB_USER=$(docker compose exec -T db printenv POSTGRES_USER)
           DB_PASSWORD=$(docker compose exec -T db printenv POSTGRES_PASSWORD)
           DB_NAME=$(docker compose exec -T db printenv POSTGRES_DB)
+          API_URL=$(docker compose exec -T api printenv DATABASE_URL)
 
-          export MIGRATION_DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@127.0.0.1:5433/${DB_NAME}"
+          echo "::add-mask::$DB_PASSWORD"
+          echo "::add-mask::$API_URL"
 
-          npm run test:integration
+          MIGRATION_URL="postgresql://${DB_USER}:${DB_PASSWORD}@127.0.0.1:5433/${DB_NAME}"
+          HOST_API_URL="${API_URL/@db:5432/@127.0.0.1:5433}"
+
+          echo "::add-mask::$MIGRATION_URL"
+          echo "::add-mask::$HOST_API_URL"
+
+          echo "MIGRATION_DATABASE_URL=$MIGRATION_URL" >> "$GITHUB_ENV"
+          echo "DATABASE_URL=$HOST_API_URL" >> "$GITHUB_ENV"
+
+      - name: Run PostgreSQL integration tests
+        run: npm run test:integration
 
       - name: Seed reference data
         run: npm run db:seed
