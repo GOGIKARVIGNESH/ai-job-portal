@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
+    env:
+      EMBEDDING_MODEL_ROOT: ${{ runner.temp }}/job-portal-model
+      HF_HUB_DISABLE_TELEMETRY: "1"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -49,6 +53,11 @@ jobs:
       - name: Install AI worker dependencies
         working-directory: services/ai-worker
         run: uv sync --frozen
+        - name: Download pinned AI embedding model
+        working-directory: services/ai-worker
+        run: |
+          mkdir -p "$EMBEDDING_MODEL_ROOT"
+          uv run --frozen python -m job_portal_worker.semantic --download
 
       - name: Run AI worker checks and tests
         working-directory: services/ai-worker
