@@ -1,4 +1,3 @@
-
 name: Foundation checks
 
 on:
@@ -14,7 +13,7 @@ jobs:
     timeout-minutes: 20
 
     env:
-      EMBEDDING_MODEL_ROOT: ${{ runner.temp }}/job-portal-model
+      EMBEDDING_MODEL_ROOT: /tmp/job-portal-model
       HF_HUB_DISABLE_TELEMETRY: "1"
 
     steps:
@@ -53,7 +52,8 @@ jobs:
       - name: Install AI worker dependencies
         working-directory: services/ai-worker
         run: uv sync --frozen
-        - name: Download pinned AI embedding model
+
+      - name: Download pinned AI embedding model
         working-directory: services/ai-worker
         run: |
           mkdir -p "$EMBEDDING_MODEL_ROOT"
