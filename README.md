@@ -150,13 +150,13 @@ This is a portfolio/development release candidate. AI-generated relevance signal
 ![Job Search](docs/screenshots/Job%20search.png)
 
 ### AI Job Recommendations
-![AI Recommendations](docs/screenshots/ai-recommendations.png)
+![AI Job Recommendations](docs/screenshots/ai-recommendations-v2.png)
 
 ### Explainable AI Matching
 ![AI Matching Evidence](docs/screenshots/AI%20recommendations%20and%20matching%20evidence.png)
 
 ### Resume Management
-![Resume Management](docs/screenshots/Resume%20management.png)
+![Resume Management](docs/screenshots/resume-management-v2.png)
 
 ### Candidate Application Tracking
 ![My Applications](docs/screenshots/my-applications.png)
